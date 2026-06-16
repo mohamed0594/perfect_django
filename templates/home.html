@@ -1,0 +1,32 @@
+{% extends 'base.html'%}
+<title>{% block title %}Mon Site Django{% endblock %}</title>
+
+
+{% block content %}
+   <h1>Bienvenue sur mon site Django !</h1>
+   <h3>NOM: {{nom|upper}} </h3>
+   <h3>PRENOM: {{prenom}} </h3>
+   <h3>SEXE: {{sexe}} </h3>
+   <h3>AGE: {{age}} </h3>
+   <h3>COULEURS: </h3>
+    <ul>
+   {% for couleur in couleurs%}
+         <li> {{couleur}}</li>
+   {% empty%}
+         <li> vous n'avez pas de couleurs preferes</li>
+   {% endfor%}
+   </ul>
+
+  
+   <h3>CONNEXION : {{est_connecte}} </h3>
+    {% if est_connecte %}
+   <h3>vous etes connecter</h3>
+   {% else%}
+   <h3>veuillez vous connecter!</h3>
+   {% endif%}
+   {% if age >= 18 %}
+    <p>vous etes majeur </p>
+    {% else %}
+     <p>vous etes mineur </p>
+     {% endif %} 
+{%endblock%}
